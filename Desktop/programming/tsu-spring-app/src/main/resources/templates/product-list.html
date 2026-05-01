@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${appConfig.title}">Product List</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <h1 th:text="${appConfig.title}">Inventory</h1>
+    <p>Environment: <span th:text="${appConfig.environment}">ENV</span></p>
+
+    <a th:href="@{/products/add}" class="btn">Add New Product</a>
+    <br/><br/>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Category</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${products}">
+                <td th:text="${p.id}">1</td>
+                <td th:text="${p.name}">Name</td>
+                <td th:text="${p.price}">0.0</td>
+                <td th:text="${p.category.name}">Category</td>
+                <td>
+                    <a th:href="@{/products/edit/{id}(id=${p.id})}" class="btn">Edit</a>
+                    <a th:href="@{/products/delete/{id}(id=${p.id})}" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer">
+        <p th:text="${appConfig.footer}">Footer</p>
+    </div>
+</body>
+</html>
